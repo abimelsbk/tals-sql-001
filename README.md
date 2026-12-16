@@ -1,4 +1,4 @@
-# CyberLab · Course 1: SQL Injection Lab
+# TALS · TapGlobe Academy Labs · Course 1: SQL Injection Lab
 
 A hands-on lab for the free **SQL Injection** course. It runs a fake shopping website called **CyberKart** on your own laptop. Every lab is one feature of CyberKart with a different SQL injection bug, and every lab number matches a lesson in the video course.
 
@@ -16,8 +16,8 @@ A hands-on lab for the free **SQL Injection** course. It runs a fake shopping we
 
 ```bash
 # 1. Download this lab (or click Code → Download ZIP on GitHub and unzip it)
-git clone https://github.com/<your-github>/cyberlab-sqli.git
-cd cyberlab-sqli
+git clone https://github.com/abimelsbk/tals-sql-001.git
+cd tals-sql-001
 
 # 2. Start it (the first run downloads MySQL and PHP, takes a few minutes)
 docker compose up -d --build
@@ -81,7 +81,7 @@ Then open **Lab 1.1 Setup Check**. If every row is green, you are ready.
 ## Folder layout
 
 ```
-cyberlab-sqli/
+tals-sql-001/
 ├── docker-compose.yml     # starts MySQL + the PHP web app
 ├── db/init.sql            # all lab databases, data, flags and users
 ├── web/Dockerfile

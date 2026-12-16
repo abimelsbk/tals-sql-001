@@ -1,7 +1,7 @@
-# CyberLab - Course 1: SQL Injection
+# TALS (TapGlobe Academy Labs) - Course 1: SQL Injection
 # Start:  docker compose up -d --build     Open: http://127.0.0.1:8000
 # Reset:  docker compose down -v && docker compose up -d --build
-name: cyberlab-sqli
+name: tals-sql-001
 
 services:
   db:
@@ -21,7 +21,7 @@ services:
     build: ./web
     environment:
       DB_HOST: db
-      LAB_BRAND: CyberLab
+      LAB_BRAND: TALS
     ports:
       # Bound to 127.0.0.1 only, so nobody else on your network can reach this vulnerable app.
       - "127.0.0.1:8000:80"

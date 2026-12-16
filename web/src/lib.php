@@ -1,6 +1,6 @@
 <?php
 /*
- * CyberLab · Course 1: SQL Injection · shared helpers
+ * TALS (TapGlobe Academy Labs) · Course 1: SQL Injection · shared helpers
  * ---------------------------------------------------
  * WARNING: This app is DELIBERATELY VULNERABLE. It is a training lab.
  * Run it only on your own machine (docker-compose binds it to 127.0.0.1).
@@ -10,7 +10,7 @@ session_start();
 mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
 
 define('DB_HOST', getenv('DB_HOST') ?: 'db');
-define('LAB_BRAND', getenv('LAB_BRAND') ?: 'CyberLab');
+define('LAB_BRAND', getenv('LAB_BRAND') ?: 'TALS');
 define('COURSE_NO', 1);
 define('COURSE_TITLE', 'SQL Injection');
 
