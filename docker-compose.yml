@@ -1,0 +1,31 @@
+# CyberLab - Course 1: SQL Injection
+# Start:  docker compose up -d --build     Open: http://127.0.0.1:8000
+# Reset:  docker compose down -v && docker compose up -d --build
+name: cyberlab-sqli
+
+services:
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: change_me_root_only_for_lab
+    volumes:
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-pchange_me_root_only_for_lab"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    restart: unless-stopped
+
+  web:
+    build: ./web
+    environment:
+      DB_HOST: db
+      LAB_BRAND: CyberLab
+    ports:
+      # Bound to 127.0.0.1 only, so nobody else on your network can reach this vulnerable app.
+      - "127.0.0.1:8000:80"
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
