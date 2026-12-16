@@ -54,12 +54,60 @@ Then open **Lab 1.1 Setup Check**. If every row is green, you are ready.
 | 8. Defence | 8.1 | Fix and Retest | Patched mode |
 | 9. Final Challenge | 9.1 | Coupon Checker | Everything |
 
-## How the lab works
+## How to use the labs
 
-- **💥 Vulnerable / 🛡️ Patched** (top right): switch between the broken code and the fixed code. Module 8 uses this.
-- **Query view**: shows the exact SQL that reaches the database. Turn it off for a harder challenge.
-- Each lab shows hints, the vulnerable code, the patched code, and a box to submit the flag.
-- Each lab has **its own database and its own read-only MySQL user**. Solving one lab never gives away the flag of another lab.
+### The lab page
+
+Every lab page has the same parts. Learn them once and you can use every lab.
+
+| Part | What it does |
+|---|---|
+| **Top bar** | Lists every lab by number. Finished labs turn green. |
+| **💥 Vulnerable / 🛡️ Patched** (top right) | Switches between the broken code and the fixed code. Keep it on Vulnerable till Module 8. |
+| **Query view: ON / OFF** (top right) | Shows the exact SQL query that goes to the database. Keep it ON while you learn. Turn it OFF when you want a harder challenge. |
+| **Your task** (top of the page) | Tells you the goal of the lab. |
+| **The app** (middle) | A small part of the CyberKart shop with one SQL injection bug. This is where you attack. |
+| **Hints** | Small hints, one at a time. Open them only when you are stuck. |
+| **Source code** | The vulnerable code and the patched code. Read the vulnerable code to see the bug. Read the patched code to see the fix. |
+| **Submit flag** | Paste the flag here. The lab checks it and marks the lesson as complete. |
+
+### How to do a lab
+
+1. Watch the matching video in the course. Lab 4.1 goes with the Lesson 4.1 video.
+2. Open the lab from the top bar and read **Your task**.
+3. Use the app like a normal user first. Look at the query in **Query view**.
+4. Test it. Start with a single quote `'` or a true and false check like `AND 1=1` and `AND 1=2`.
+5. Use the technique from the video to get the data.
+6. Find the flag. A flag looks like `FLAG{some_text}`.
+7. Paste it in **Submit flag**. The lab marks the lesson as complete. Click **Next lesson** at the bottom to move on.
+8. Switch to **Patched** and try the same attack again. See why it fails.
+
+Labs 1.1, 2.1 and 8.1 have no flag. Finish the task and click **Mark lesson complete**.
+
+### Lab by lab
+
+| Lab | The app | Your goal | Tools you need |
+|---|---|---|---|
+| 1.1 | System Status | Get every row green | Browser |
+| 2.1 | SQL Playground | Run the 13 examples and learn the SQL you need | Browser |
+| 3.1 | Customer Login | Log in as **admin** without the password | Browser |
+| 4.1 | Product Search | Find the hidden table and dump it with UNION | Browser |
+| 4.2 | Stock Checker | Leak the payment-gateway API key through database errors | Browser |
+| 5.1 | Order Tracking | Read the flag one letter at a time from true and false answers | Browser, Burp Intruder or a script |
+| 5.2 | Newsletter Signup | Read the flag using only the response time | Browser DevTools or Burp Repeater |
+| 6.1 | Reviews API | Use sqlmap to dump the staff accounts table | sqlmap |
+| 7.1 | News Articles | Get past the WAF and read the archive_flag table | Browser |
+| 7.2 | My Account | Save a payload as your username and read the vault table | Browser |
+| 8.1 | Retest Checklist | Switch to Patched and confirm every attack fails | Browser |
+| 9.1 | Coupon Checker | The final challenge. No query view and almost no hints | Everything you learned |
+
+Do the labs in order. Every lab uses a skill from the lab before it.
+
+### Rules for the flags
+
+- Every lab has its own database and its own read-only database user. One lab never gives you the flag of another lab.
+- Your progress is saved in your browser session. If you close the browser, the green marks go away, but you can submit your flags again.
+- Do not share flags or answers. Let others enjoy solving it.
 
 ## Using Burp Suite and sqlmap
 
@@ -85,12 +133,11 @@ tals-sql-001/
 ├── docker-compose.yml     # starts MySQL + the PHP web app
 ├── db/init.sql            # all lab databases, data, flags and users
 ├── web/Dockerfile
-├── web/src/               # the CyberKart app (one file per lab: lab-4-1.php = Lesson 4.1)
-│   ├── lib.php            # course map (modules, lessons) and shared helpers
-│   └── api/reviews.php    # Lab 6.1 API target
-└── instructor/            # solutions (remove this folder before you publish for students)
+└── web/src/               # the CyberKart app (one file per lab: lab-4-1.php = Lesson 4.1)
+    ├── lib.php            # course map (modules, lessons) and shared helpers
+    └── api/reviews.php    # Lab 6.1 API target
 ```
 
 ---
 
-Made by **Abimel S B Kulumala** ([@abimelsbk](https://instagram.com/abimelsbk)). Free for learning. Use these skills only on systems you own or have permission to test.
+Made by **Abimel S B Kulumala** for **TapGlobe Academy** ([@abimelsbk](https://instagram.com/abimelsbk)). Free for learning. Use these skills only on systems you own or have permission to test.
